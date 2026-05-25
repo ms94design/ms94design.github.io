@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Superior Group of Colleges – Sargodha Region</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Raleway:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cyan: #008B8B;
+      --cyan-dark: #006666;
+      --cyan-light: #00BFBF;
+      --cyan-glow: #00EDED;
+      --white: #ffffff;
+      --off-white: #f0fafa;
+      --gold: #FFD700;
+      --text-light: #e0f7f7;
+      --card-bg: rgba(0,80,80,0.55);
+      --header-h: 72px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: var(--cyan-dark);
+      color: var(--text-light);
+      overflow-x: hidden;
+    }
+
+    /* ─── HEADER ─────────────────────────────── */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: var(--header-h);
+      background: var(--white);
+      display: flex; align-items: center;
+      padding: 0 20px;
+      box-shadow: 0 2px 20px rgba(0,139,139,0.25);
+      animation: slideDown .7s cubic-bezier(.22,1,.36,1) both;
+    }
+    @keyframes slideDown { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .header-logo {
+      height: 52px; width: 52px;
+      border-radius: 50%;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 6px rgba(0,139,139,0.3));
+    }
+    .header-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: clamp(13px, 2.5vw, 20px);
+      color: var(--cyan-dark);
+      margin-left: 12px;
+      letter-spacing: .04em;
+      line-height: 1.2;
+    }
+    .header-sub {
+      font-family: 'Raleway', sans-serif;
+      font-size: clamp(9px, 1.5vw, 12px);
+      font-weight: 500;
+      color: var(--cyan);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* ─── HERO / LANDING ─────────────────────── */
+    #home {
+      min-height: 100vh;
+      padding-top: var(--header-h);
+      position: relative;
+      overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #004d4d 0%, #007777 40%, #009999 70%, #005f5f 100%);
+    }
+
+    /* Watermark logo background */
+    #home::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url('https://res.cloudinary.com/dxviql5g9/image/upload/v1779704247/superior-group-of-colleges-seeklogo_ls60eh.png') center/55% no-repeat;
+      opacity: 0.07;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Animated grid overlay */
+    #home::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,230,230,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,230,230,0.06) 1px, transparent 1px);
+      background-size: 50px 50px;
+      animation: gridMove 20s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes gridMove { from { background-position: 0 0; } to { background-position: 50px 50px; } }
+
+    /* Floating orbs */
+    .orb {
+      position: absolute; border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,230,230,0.18) 0%, transparent 70%);
+      animation: orbFloat 8s ease-in-out infinite;
+      pointer-events: none; z-index: 0;
+    }
+    .orb1 { width: 400px; height: 400px; top: -100px; right: -80px; animation-delay: 0s; }
+    .orb2 { width: 300px; height: 300px; bottom: 50px; left: -60px; animation-delay: -3s; }
+    .orb3 { width: 200px; height: 200px; top: 40%; left: 30%; animation-delay: -5s; }
+    @keyframes orbFloat {
+      0%,100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.08); }
+    }
+
+    .hero-content {
+      position: relative; z-index: 1;
+      text-align: center;
+      padding: 40px 24px 60px;
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(0,230,230,0.15);
+      border: 1px solid rgba(0,230,230,0.35);
+      color: var(--cyan-glow);
+      font-size: 11px; font-weight: 600;
+      letter-spacing: .18em; text-transform: uppercase;
+      padding: 6px 18px; border-radius: 50px;
+      margin-bottom: 24px;
+      animation: fadeUp .8s .3s both;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(28px, 6vw, 64px);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+      letter-spacing: .02em;
+      text-shadow: 0 0 40px rgba(0,230,230,0.3);
+      animation: fadeUp .8s .5s both;
+      margin-bottom: 8px;
+    }
+    .hero-title span { color: var(--cyan-glow); }
+
+    .hero-region {
+      font-family: 'Raleway', sans-serif;
+      font-size: clamp(13px, 2.2vw, 18px);
+      font-weight: 500;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      animation: fadeUp .8s .65s both;
+      margin-bottom: 36px;
+    }
+
+    .hero-divider {
+      width: 80px; height: 3px;
+      background: linear-gradient(90deg, transparent, var(--cyan-glow), transparent);
+      margin: 0 auto 36px;
+      animation: fadeUp .8s .75s both;
+    }
+
+    .hero-cards {
+      display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;
+      animation: fadeUp .8s .9s both;
+      margin-bottom: 40px;
+    }
+    .hero-card {
+      background: rgba(0,80,80,0.5);
+      border: 1px solid rgba(0,200,200,0.25);
+      border-radius: 16px;
+      padding: 22px 28px;
+      min-width: 200px; max-width: 260px;
+      flex: 1;
+      backdrop-filter: blur(8px);
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+    }
+    .hero-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,200,200,0.2);
+      border-color: rgba(0,230,230,0.5);
+    }
+    .hero-card-icon {
+      font-size: 32px; margin-bottom: 12px; display: block;
+      filter: drop-shadow(0 0 8px rgba(0,230,230,0.5));
+    }
+    .hero-card-title {
+      font-family: 'Cinzel', serif;
+      font-size: 14px; font-weight: 700;
+      color: var(--cyan-glow);
+      letter-spacing: .08em; text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .hero-card-text {
+      font-size: 13px; line-height: 1.6;
+      color: rgba(255,255,255,0.75);
+    }
+
+    .hero-paragraph {
+      font-size: clamp(14px, 2vw, 16px);
+      line-height: 1.85;
+      color: rgba(255,255,255,0.78);
+      max-width: 700px; margin: 0 auto 32px;
+      animation: fadeUp .8s 1.05s both;
+    }
+
+    .stats-row {
+      display: flex; flex-wrap: wrap; gap: 24px; justify-content: center;
+      animation: fadeUp .8s 1.2s both;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 900;
+      color: var(--cyan-glow);
+      display: block;
+      text-shadow: 0 0 20px rgba(0,230,230,0.4);
+    }
+    .stat-label {
+      font-size: 12px; letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── FLOATING BUTTON ─────────────────────── */
+    .float-btn {
+      position: fixed;
+      bottom: 28px; right: 22px;
+      z-index: 999;
+      background: linear-gradient(135deg, var(--cyan-glow), var(--cyan));
+      color: var(--cyan-dark);
+      font-family: 'Cinzel', serif;
+      font-size: 13px; font-weight: 700;
+      letter-spacing: .06em;
+      padding: 14px 22px;
+      border-radius: 50px;
+      border: none; cursor: pointer;
+      box-shadow: 0 8px 32px rgba(0,200,200,0.5), 0 0 0 0 rgba(0,230,230,0.4);
+      animation: pulse 2.5s ease-in-out infinite;
+      transition: transform .2s, box-shadow .2s;
+      text-decoration: none;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .float-btn:hover {
+      transform: scale(1.07) translateY(-3px);
+      box-shadow: 0 14px 40px rgba(0,200,200,0.65);
+      animation: none;
+    }
+    .float-btn-icon { font-size: 18px; }
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 8px 32px rgba(0,200,200,0.5), 0 0 0 0 rgba(0,230,230,0.4); }
+      50% { box-shadow: 0 8px 32px rgba(0,200,200,0.5), 0 0 0 12px rgba(0,230,230,0); }
+    }
+
+    /* ─── RESULTS SECTION ─────────────────────── */
+    #results {
+      display: none;
+      min-height: 100vh;
+      padding: calc(var(--header-h) + 30px) 20px 60px;
+      position: relative;
+      background: linear-gradient(160deg, #003344 0%, #005566 35%, #004455 70%, #002233 100%);
+      overflow: hidden;
+    }
+    #results.active { display: block; }
+
+    /* Hexagon pattern for results bg */
+    #results::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: radial-gradient(circle at 25% 25%, rgba(0,180,180,0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 75% 75%, rgba(0,100,150,0.12) 0%, transparent 50%);
+      pointer-events: none; z-index: 0;
+    }
+
+    /* Dot matrix pattern */
+    #results::after {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: radial-gradient(rgba(0,200,200,0.15) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none; z-index: 0;
+    }
+
+    /* Watermark in results too */
+    .results-watermark {
+      position: fixed; inset: 0;
+      background: url('https://res.cloudinary.com/dxviql5g9/image/upload/v1779704247/superior-group-of-colleges-seeklogo_ls60eh.png') center/40% no-repeat;
+      opacity: 0.04;
+      pointer-events: none; z-index: 0;
+    }
+
+    .results-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+
+    .results-heading {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(18px, 4vw, 32px);
+      font-weight: 900;
+      color: var(--white);
+      text-align: center;
+      letter-spacing: .04em;
+      margin-bottom: 6px;
+      text-shadow: 0 0 30px rgba(0,200,200,0.4);
+      animation: fadeUp .7s both;
+    }
+    .results-sub {
+      text-align: center;
+      font-size: 13px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--cyan-glow);
+      margin-bottom: 36px;
+      animation: fadeUp .7s .15s both;
+    }
+
+    /* CLASS SELECTOR */
+    .selector-card {
+      background: rgba(0,60,80,0.6);
+      border: 1px solid rgba(0,200,200,0.25);
+      border-radius: 20px;
+      padding: 28px 24px;
+      backdrop-filter: blur(12px);
+      margin-bottom: 24px;
+      animation: fadeUp .7s .25s both;
+    }
+    .selector-label {
+      font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
+      color: rgba(255,255,255,0.5); margin-bottom: 12px;
+    }
+
+    .dropdown-wrap { position: relative; }
+    .dropdown-btn {
+      width: 100%;
+      background: rgba(0,100,120,0.5);
+      border: 1.5px solid rgba(0,200,200,0.35);
+      border-radius: 12px;
+      color: var(--white);
+      font-family: 'Cinzel', serif;
+      font-size: 15px; font-weight: 600;
+      padding: 14px 20px;
+      cursor: pointer; text-align: left;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: border-color .25s, background .25s;
+    }
+    .dropdown-btn:hover { border-color: var(--cyan-glow); background: rgba(0,120,140,0.6); }
+    .dropdown-btn .arrow { transition: transform .3s; font-size: 12px; }
+    .dropdown-btn.open .arrow { transform: rotate(180deg); }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute; top: calc(100% + 6px); left: 0; right: 0;
+      background: rgba(0,50,70,0.95);
+      border: 1.5px solid rgba(0,200,200,0.3);
+      border-radius: 12px; overflow: hidden;
+      backdrop-filter: blur(16px);
+      z-index: 10;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+    }
+    .dropdown-menu.open { display: block; animation: dropIn .25s ease; }
+    @keyframes dropIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .dropdown-item {
+      padding: 13px 20px;
+      cursor: pointer;
+      font-size: 14px; font-weight: 500;
+      color: rgba(255,255,255,0.85);
+      border-bottom: 1px solid rgba(0,200,200,0.1);
+      transition: background .2s, color .2s;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .dropdown-item:last-child { border-bottom: none; }
+    .dropdown-item:hover { background: rgba(0,200,200,0.15); color: var(--cyan-glow); }
+    .dropdown-item.has-sub::after { content: '›'; margin-left: auto; font-size: 18px; color: var(--cyan-glow); }
+
+    .sub-menu {
+      display: none;
+      background: rgba(0,40,60,0.97);
+      border-top: 1px solid rgba(0,200,200,0.1);
+    }
+    .sub-menu.open { display: block; animation: dropIn .2s ease; }
+    .sub-item {
+      padding: 11px 36px;
+      cursor: pointer;
+      font-size: 13px;
+      color: rgba(255,255,255,0.75);
+      border-bottom: 1px solid rgba(0,200,200,0.07);
+      transition: background .2s, color .2s;
+    }
+    .sub-item:last-child { border-bottom: none; }
+    .sub-item:hover { background: rgba(0,200,200,0.12); color: var(--cyan-glow); }
+
+    /* SEARCH FORM */
+    .search-card {
+      background: rgba(0,60,80,0.6);
+      border: 1px solid rgba(0,200,200,0.25);
+      border-radius: 20px;
+      padding: 28px 24px;
+      backdrop-filter: blur(12px);
+      margin-bottom: 24px;
+      display: none;
+      animation: fadeUp .6s both;
+    }
+    .search-card.visible { display: block; }
+
+    .section-selected-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,200,200,0.15);
+      border: 1px solid rgba(0,200,200,0.35);
+      border-radius: 50px;
+      padding: 5px 14px;
+      font-size: 12px; font-weight: 600;
+      color: var(--cyan-glow);
+      letter-spacing: .1em;
+      margin-bottom: 22px;
+      text-transform: uppercase;
+    }
+
+    .input-row {
+      display: flex; flex-direction: column; gap: 14px;
+      margin-bottom: 20px;
+    }
+    .input-group { position: relative; }
+    .input-group label {
+      display: block;
+      font-size: 11px; letter-spacing: .15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 6px;
+    }
+    .result-input {
+      width: 100%;
+      background: rgba(0,80,100,0.5);
+      border: 1.5px solid rgba(0,200,200,0.25);
+      border-radius: 10px;
+      color: var(--white);
+      font-family: 'Raleway', sans-serif;
+      font-size: 15px; font-weight: 500;
+      padding: 13px 16px;
+      outline: none;
+      transition: border-color .25s, background .25s, box-shadow .25s;
+    }
+    .result-input:focus {
+      border-color: var(--cyan-glow);
+      background: rgba(0,100,120,0.6);
+      box-shadow: 0 0 0 3px rgba(0,230,230,0.12);
+    }
+    .result-input::placeholder { color: rgba(255,255,255,0.3); }
+
+    .find-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--cyan-glow), var(--cyan));
+      border: none; border-radius: 12px;
+      color: var(--cyan-dark);
+      font-family: 'Cinzel', serif;
+      font-size: 15px; font-weight: 700;
+      letter-spacing: .08em;
+      padding: 15px;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s, opacity .2s;
+      box-shadow: 0 6px 24px rgba(0,200,200,0.35);
+    }
+    .find-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(0,200,200,0.5);
+    }
+    .find-btn:active { transform: scale(.97); }
+
+    /* RESULT CARD */
+    .result-card-wrap {
+      display: none;
+      animation: fadeUp .7s both;
+    }
+    .result-card-wrap.visible { display: block; }
+
+    .result-card {
+      background: rgba(0,50,70,0.75);
+      border: 1px solid rgba(0,200,200,0.3);
+      border-radius: 24px;
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    .rc-header {
+      background: linear-gradient(135deg, rgba(0,139,139,0.8), rgba(0,80,100,0.9));
+      padding: 22px 20px 18px;
+      border-bottom: 1px solid rgba(0,200,200,0.2);
+    }
+    .rc-header-top {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 16px;
+    }
+    .rc-logo { height: 44px; width: 44px; border-radius: 50%; object-fit: contain; }
+    .rc-college-name {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(13px, 3vw, 17px);
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: .04em;
+    }
+    .rc-college-sub {
+      font-size: 11px; color: rgba(255,255,255,0.6);
+      letter-spacing: .12em; text-transform: uppercase;
+    }
+    .rc-exam-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(14px, 3vw, 18px);
+      font-style: italic;
+      color: var(--cyan-glow);
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .rc-info-row {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;
+      margin-top: 14px;
+    }
+    .rc-info-box {
+      background: rgba(0,0,0,0.25);
+      border: 1px solid rgba(0,200,200,0.2);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .rc-info-label {
+      font-size: 9px; letter-spacing: .15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 4px;
+    }
+    .rc-info-value {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(11px, 2.5vw, 14px);
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    /* Marks table */
+    .rc-table-wrap { padding: 20px; }
+    .rc-table-title {
+      font-size: 11px; letter-spacing: .16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 14px;
+    }
+    table.marks-table {
+      width: 100%; border-collapse: collapse;
+    }
+    .marks-table thead tr {
+      background: rgba(0,139,139,0.4);
+    }
+    .marks-table th {
+      padding: 10px 12px;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--cyan-glow);
+      text-align: left;
+      border-bottom: 2px solid rgba(0,200,200,0.3);
+    }
+    .marks-table td {
+      padding: 11px 12px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.85);
+      border-bottom: 1px solid rgba(0,200,200,0.1);
+      vertical-align: middle;
+    }
+    .marks-table tbody tr:last-child td { border-bottom: none; }
+    .marks-table tbody tr:hover td { background: rgba(0,200,200,0.07); }
+
+    .obtained-mark {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      color: var(--cyan-glow);
+    }
+
+    /* Totals row */
+    .totals-row {
+      margin: 0 20px 20px;
+      background: rgba(0,139,139,0.3);
+      border: 1px solid rgba(0,200,200,0.3);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;
+      text-align: center;
+    }
+    .total-box {}
+    .total-box-label {
+      font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
+      color: rgba(255,255,255,0.45); margin-bottom: 5px;
+    }
+    .total-box-val {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(16px, 4vw, 24px);
+      font-weight: 900;
+      color: var(--cyan-glow);
+      text-shadow: 0 0 14px rgba(0,230,230,0.4);
+    }
+    .total-box-val.pct { color: var(--gold); text-shadow: 0 0 14px rgba(255,215,0,0.3); }
+
+    /* Remarks */
+    .remarks-section {
+      margin: 0 20px 24px;
+      background: rgba(0,40,55,0.6);
+      border: 1px solid rgba(0,200,200,0.2);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .remarks-title {
+      font-family: 'Cinzel', serif;
+      font-size: 13px; font-weight: 700;
+      color: var(--cyan-glow);
+      letter-spacing: .08em;
+      margin-bottom: 10px;
+    }
+    .remarks-text {
+      font-size: 13px; line-height: 1.8;
+      color: rgba(255,255,255,0.75);
+    }
+    .remark-dot {
+      display: inline-block;
+      width: 6px; height: 6px;
+      background: var(--cyan-glow);
+      border-radius: 50%;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    .remark-line { display: block; margin-bottom: 5px; }
+
+    /* Back button */
+    .back-btn {
+      display: flex; align-items: center; gap: 8px;
+      background: transparent;
+      border: 1.5px solid rgba(0,200,200,0.3);
+      border-radius: 10px;
+      color: rgba(255,255,255,0.7);
+      font-family: 'Raleway', sans-serif;
+      font-size: 13px; font-weight: 600;
+      padding: 10px 18px;
+      cursor: pointer;
+      margin-bottom: 28px;
+      transition: border-color .2s, color .2s;
+      width: fit-content;
+    }
+    .back-btn:hover { border-color: var(--cyan-glow); color: var(--cyan-glow); }
+
+    /* ─── FOOTER ──────────────────────────────── */
+    footer {
+      background: rgba(0,30,40,0.9);
+      border-top: 1px solid rgba(0,200,200,0.15);
+      text-align: center;
+      padding: 18px 20px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: .08em;
+      position: relative; z-index: 1;
+    }
+
+    /* ─── RESPONSIVE ──────────────────────────── */
+    @media (max-width: 480px) {
+      .hero-cards { flex-direction: column; align-items: center; }
+      .hero-card { min-width: unset; width: 100%; max-width: 340px; }
+      .stats-row { gap: 16px; }
+      .rc-info-row { grid-template-columns: 1fr 1fr 1fr; }
+      .rc-info-value { font-size: 11px; }
+      .marks-table th, .marks-table td { padding: 9px 8px; font-size: 12px; }
+      .totals-row { gap: 8px; padding: 14px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── HEADER ─── -->
+  <header>
+    <img class="header-logo"
+      src="https://res.cloudinary.com/dxviql5g9/image/upload/v1779704247/superior-group-of-colleges-seeklogo_ls60eh.png"
+      alt="Superior Group of Colleges Logo" />
+    <div style="margin-left:12px">
+      <div class="header-title">
+        Superior Group of Colleges
+        <span class="header-sub">Sargodha Region</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── FLOATING BUTTON ─── -->
+  <button class="float-btn" onclick="showResults()">
+    <span class="float-btn-icon">📋</span>
+    Check Results
+  </button>
+
+  <!-- ─── HOME / LANDING ─── -->
+  <section id="home">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">✦ Excellence in Education ✦</div>
+
+      <h1 class="hero-title">
+        Superior Group<br/><span>of Colleges</span>
+      </h1>
+      <p class="hero-region">Sargodha Region</p>
+      <div class="hero-divider"></div>
+
+      <p class="hero-paragraph">
+        Shaping V-Shaped futures — where academic brilliance meets character development.
+        We nurture curious minds, bold thinkers, and tomorrow's leaders through
+        world-class education, dedicated faculty, and an inspiring environment
+        that turns potential into excellence.
+      </p>
+
+      <div class="hero-cards">
+        <div class="hero-card">
+          <span class="hero-card-icon">🎓</span>
+          <div class="hero-card-title">Academic Excellence</div>
+          <p class="hero-card-text">Top-tier faculty committed to building foundations of knowledge and critical thinking in every student.</p>
+        </div>
+        <div class="hero-card">
+          <span class="hero-card-icon">🔬</span>
+          <div class="hero-card-title">Modern Facilities</div>
+          <p class="hero-card-text">State-of-the-art labs, digital classrooms, and a rich library that empower hands-on learning.</p>
+        </div>
+        <div class="hero-card">
+          <span class="hero-card-icon">🌟</span>
+          <div class="hero-card-title">Student Growth</div>
+          <p class="hero-card-text">Holistic development programs nurturing leadership, character, discipline, and lifelong success.</p>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-item">
+          <span class="stat-num">5000+</span>
+          <span class="stat-label">Students</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">200+</span>
+          <span class="stat-label">Faculty</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">98%</span>
+          <span class="stat-label">Pass Rate</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">25+</span>
+          <span class="stat-label">Years</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── RESULTS SECTION ─── -->
+  <section id="results">
+    <div class="results-watermark"></div>
+
+    <div class="results-content">
+
+      <button class="back-btn" onclick="showHome()">
+        ← Back to Home
+      </button>
+
+      <h2 class="results-heading">Pre Board Examination</h2>
+      <p class="results-sub">Intermediate Part One &nbsp;·&nbsp; 2026</p>
+
+      <!-- CLASS DROPDOWN -->
+      <div class="selector-card" id="classCard">
+        <div class="selector-label">Step 1 — Select Your Class</div>
+        <div class="dropdown-wrap">
+          <button class="dropdown-btn" id="classBtn" onclick="toggleDropdown('classMenu', this)">
+            <span id="classBtnText">Select Class</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="dropdown-menu" id="classMenu">
+            <div class="dropdown-item has-sub" onclick="toggleSub('icsSub', this)">
+              🖥️ ICS
+              <div class="sub-menu" id="icsSub" onclick="event.stopPropagation()">
+                <div class="sub-item" onclick="selectSection('ICS B1+')">ICS B1+</div>
+                <div class="sub-item" onclick="selectSection('ICS B2+')">ICS B2+</div>
+                <div class="sub-item" onclick="selectSection('ICS B3+')">ICS B3+</div>
+              </div>
+            </div>
+            <div class="dropdown-item" onclick="selectSection('I.COM')">📊 I.COM</div>
+            <div class="dropdown-item" onclick="selectSection('FA')">📚 FA</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEARCH FORM -->
+      <div class="search-card" id="searchCard">
+        <div id="sectionTag" class="section-selected-tag">
+          📌 <span id="sectionTagText">ICS B1+</span>
+        </div>
+        <div class="input-row">
+          <div class="input-group">
+            <label for="nameInput">Student Name</label>
+            <input id="nameInput" class="result-input" type="text" placeholder="Enter student name…" />
+          </div>
+          <div class="input-group">
+            <label for="rollInput">Roll Number</label>
+            <input id="rollInput" class="result-input" type="text" placeholder="Enter roll number…" />
+          </div>
+        </div>
+        <button class="find-btn" onclick="findResult()">🔍 Find Result</button>
+      </div>
+
+      <!-- RESULT CARD -->
+      <div class="result-card-wrap" id="resultWrap">
+        <div class="result-card">
+
+          <!-- Card Header -->
+          <div class="rc-header">
+            <div class="rc-header-top">
+              <img class="rc-logo"
+                src="https://res.cloudinary.com/dxviql5g9/image/upload/v1779704247/superior-group-of-colleges-seeklogo_ls60eh.png"
+                alt="Logo" />
+              <div>
+                <div class="rc-college-name">Superior Group of Colleges</div>
+                <div class="rc-college-sub">Sargodha Region</div>
+              </div>
+            </div>
+            <div class="rc-exam-title">Pre Board Examination Result — 2026</div>
+
+            <div class="rc-info-row">
+              <div class="rc-info-box">
+                <div class="rc-info-label">Name</div>
+                <div class="rc-info-value">Ali Huzaifa</div>
+              </div>
+              <div class="rc-info-box">
+                <div class="rc-info-label">Roll No.</div>
+                <div class="rc-info-value">46</div>
+              </div>
+              <div class="rc-info-box">
+                <div class="rc-info-label">Section</div>
+                <div class="rc-info-value" id="rcSection">ICS B1+</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Marks Table -->
+          <div class="rc-table-wrap">
+            <div class="rc-table-title">Subject-wise Marks</div>
+            <table class="marks-table">
+              <thead>
+                <tr>
+                  <th>Subject</th>
+                  <th style="text-align:center">Total</th>
+                  <th style="text-align:center">Obtained</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>English</td>
+                  <td style="text-align:center">100</td>
+                  <td style="text-align:center"><span class="obtained-mark">92</span></td>
+                </tr>
+                <tr>
+                  <td>Physics</td>
+                  <td style="text-align:center">85</td>
+                  <td style="text-align:center"><span class="obtained-mark">79</span></td>
+                </tr>
+                <tr>
+                  <td>Mathematics</td>
+                  <td style="text-align:center">100</td>
+                  <td style="text-align:center"><span class="obtained-mark">94</span></td>
+                </tr>
+                <tr>
+                  <td>Urdu</td>
+                  <td style="text-align:center">100</td>
+                  <td style="text-align:center"><span class="obtained-mark">88</span></td>
+                </tr>
+                <tr>
+                  <td>Computer</td>
+                  <td style="text-align:center">75</td>
+                  <td style="text-align:center"><span class="obtained-mark">71</span></td>
+                </tr>
+                <tr>
+                  <td>Islamiyat (T.Quran)</td>
+                  <td style="text-align:center">50</td>
+                  <td style="text-align:center"><span class="obtained-mark">46</span></td>
+                </tr>
+                <tr>
+                  <td>Islamiyat</td>
+                  <td style="text-align:center">50</td>
+                  <td style="text-align:center"><span class="obtained-mark">45</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Totals -->
+          <div class="totals-row">
+            <div class="total-box">
+              <div class="total-box-label">Total Marks</div>
+              <div class="total-box-val">560</div>
+            </div>
+            <div class="total-box">
+              <div class="total-box-label">Obtained</div>
+              <div class="total-box-val">515</div>
+            </div>
+            <div class="total-box">
+              <div class="total-box-label">Percentage</div>
+              <div class="total-box-val pct">92%</div>
+            </div>
+          </div>
+
+          <!-- Remarks -->
+          <div class="remarks-section">
+            <div class="remarks-title">🗒️ Teacher's Remarks</div>
+            <div class="remarks-text">
+              <span class="remark-line"><span class="remark-dot"></span>Ali Huzaifa is an exceptionally punctual student who arrives on time and is always prepared for class.</span>
+              <span class="remark-line"><span class="remark-dot"></span>He maintains an outstanding attendance record and demonstrates strong regularity throughout the academic session.</span>
+              <span class="remark-line"><span class="remark-dot"></span>The student is highly attentive during lectures and actively participates in classroom discussions.</span>
+              <span class="remark-line"><span class="remark-dot"></span>He consistently follows all classroom rules and regulations, setting a positive example for fellow students.</span>
+              <span class="remark-line"><span class="remark-dot"></span>His dedication, discipline, and academic enthusiasm make him a model student. Keep up the excellent work!</span>
+            </div>
+          </div>
+
+        </div><!-- /result-card -->
+      </div><!-- /result-card-wrap -->
+
+    </div><!-- /results-content -->
+  </section>
+
+  <footer id="mainFooter">
+    © 2026 Superior Group of Colleges, Sargodha Region. All Rights Reserved.
+  </footer>
+
+  <script>
+    let selectedSection = '';
+
+    function showResults() {
+      document.getElementById('home').style.display = 'none';
+      document.getElementById('results').classList.add('active');
+      document.getElementById('mainFooter').style.position = 'relative';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showHome() {
+      document.getElementById('home').style.display = 'flex';
+      document.getElementById('results').classList.remove('active');
+      // Reset state
+      document.getElementById('searchCard').classList.remove('visible');
+      document.getElementById('resultWrap').classList.remove('visible');
+      selectedSection = '';
+      document.getElementById('classBtnText').textContent = 'Select Class';
+      document.getElementById('classBtn').classList.remove('open');
+      document.getElementById('classMenu').classList.remove('open');
+      document.getElementById('nameInput').value = '';
+      document.getElementById('rollInput').value = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleDropdown(menuId, btn) {
+      const menu = document.getElementById(menuId);
+      const isOpen = menu.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('open'));
+      document.querySelectorAll('.dropdown-btn').forEach(b => b.classList.remove('open'));
+      if (!isOpen) {
+        menu.classList.add('open');
+        btn.classList.add('open');
+      }
+    }
+
+    function toggleSub(subId, item) {
+      const sub = document.getElementById(subId);
+      document.querySelectorAll('.sub-menu').forEach(s => { if (s.id !== subId) s.classList.remove('open'); });
+      sub.classList.toggle('open');
+    }
+
+    function selectSection(section) {
+      selectedSection = section;
+      document.getElementById('classBtnText').textContent = section;
+      document.getElementById('classBtn').classList.remove('open');
+      document.getElementById('classMenu').classList.remove('open');
+      document.querySelectorAll('.sub-menu').forEach(s => s.classList.remove('open'));
+
+      document.getElementById('sectionTagText').textContent = section;
+      document.getElementById('rcSection').textContent = section;
+
+      document.getElementById('searchCard').classList.add('visible');
+      document.getElementById('resultWrap').classList.remove('visible');
+      document.getElementById('nameInput').value = '';
+      document.getElementById('rollInput').value = '';
+
+      setTimeout(() => {
+        document.getElementById('searchCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    }
+
+    function findResult() {
+      const name = document.getElementById('nameInput').value.trim();
+      const roll = document.getElementById('rollInput').value.trim();
+      if (!name && !roll) {
+        document.getElementById('nameInput').focus();
+        document.getElementById('nameInput').style.borderColor = 'rgba(255,100,100,0.6)';
+        setTimeout(() => document.getElementById('nameInput').style.borderColor = '', 1500);
+        return;
+      }
+      document.getElementById('resultWrap').classList.add('visible');
+      setTimeout(() => {
+        document.getElementById('resultWrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    }
+
+    // Close dropdowns on outside click
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.dropdown-wrap')) {
+        document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('open'));
+        document.querySelectorAll('.dropdown-btn').forEach(b => b.classList.remove('open'));
+      }
+    });
+  </script>
+</body>
+</html>
